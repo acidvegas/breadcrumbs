@@ -1,0 +1,59 @@
+   Waveshare RP2350-Zero, held with the USB-C at the bottom. That is the
+   Waveshare pinout rotated 180 degrees, so GP0-GP8 are on the LEFT here and
+   the power pins are on the RIGHT. 9 pins each side, 5 across the top.
+
+
+                        GP9   GP10   GP11   GP12   GP13
+                      +----------------------------------+
+                GP8 --|                                  |-- GP14
+                GP7 --|                                  |-- GP15
+   buzzer +  <- GP6 --|                                  |-- GP26
+   I2C SCL   <- GP5 --|        Waveshare                 |-- GP27
+   I2C SDA   <- GP4 --|        RP2350-Zero               |-- GP28
+   Button B  <- GP3 --|                                  |-- GP29
+   Button A  <- GP2 --|                                  |-- 3V3  -> 3V3 rail
+   GPS TXD   <- GP1 --|                                  |-- GND  -> GND rail
+                GP0 --|                                  |-- 5V
+                      +----------------------------------+
+                                USB-C this end
+
+   Unmarked pins are free. GP16 drives the onboard RGB LED and GP17-GP25 are
+   solder pads on the underside, so neither is on the header at all.
+
+
+   THE MODULES, WITH EVERY PIN THEY ACTUALLY HAVE
+
+   ATGM336H GPS, 5 pins            GY-271 compass, 5 pins
+     VCC   -> 3V3 rail               VCC   -> 3V3 rail
+     GND   -> GND rail               GND   -> GND rail
+     TXD   -> GP1                    SCL   -> GP5
+     RXD      not connected          SDA   -> GP4
+     PPS      not connected          DRDY     not connected
+
+   SSD1306 OLED, 4 pins            Tactile button, 4 legs
+     GND   -> GND rail               leg 1 -> GP2 (A) or GP3 (B)
+     VCC   -> 3V3 rail               leg 2 -> GND rail
+     SCL   -> GP5                    leg 3    not connected
+     SDA   -> GP4                    leg 4    not connected
+
+   Passive buzzer, 2 pins          The two legs on each side of a tactile
+     +     -> GP6                  switch are joined inside the part, so
+     -     -> GND rail             only one of each pair needs a wire.
+
+   Check the OLED silkscreen before wiring. GND/VCC order is not consistent
+   between vendors on these 0.91 inch boards and reversing them kills it.
+
+
+   THE SHARED I2C BUS
+
+     GP4 --- SDA ---+--- OLED    SDA          Both devices sit on the same
+                    +--- compass SDA          two wires. That is what a bus
+     GP5 --- SCL ---+--- OLED    SCL          is, and why one pair of pins
+                    +--- compass SCL          drives two chips.
+
+
+   RAILS
+
+     3V3   OLED VCC, compass VCC, GPS VCC
+     GND   OLED GND, compass GND, GPS GND,
+           Button A leg 2, Button B leg 2, buzzer -
